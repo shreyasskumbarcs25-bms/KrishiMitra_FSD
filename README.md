@@ -26,6 +26,7 @@ Full-stack agricultural AI application with React (Vite) frontend and Node.js (E
 - Express 4.19.2
 - CORS 2.8.5
 - dotenv 16.4.5
+- Mongoose (MongoDB)
 - ES modules (`type: "module"`)
 
 ## Project Folder Structure
@@ -158,12 +159,35 @@ The `.env` file is excluded from Git. Only `.env.example` is committed.
 
 The frontend does not require a `.env` file for current functionality.
 
-## Database Setup
+## MongoDB Setup
 
-This project includes a `backend/src/models/` folder for future database integration. No database is configured at this stage. When a database is added:
+Recommendation inputs and results are saved in MongoDB and shown on the History page. Create a MongoDB Atlas cluster, add a database user, and allow your current IP address in Network Access. Copy the connection URI from Atlas and keep it private.
 
-- Add your database connection details to `backend/.env` (do not commit secrets).
-- Update `backend/src/config/env.js` to load the new variables.
+1. Copy `backend/.env.example` to `backend/.env`.
+2. Replace the `MONGODB_URI` placeholder in `backend/.env` with the URI from Atlas. Keep the database name `krishimitra` in the path, or use another database name if desired.
+3. Do not commit or send `backend/.env`; it contains your database password.
+4. Install backend dependencies with `npm install` in `backend`.
+5. Start the backend and frontend in separate terminals. Check `http://localhost:5000/api/health`; the response should include `"database":"connected"`.
+
+The History page stores records under a random ID held in the browser's local storage. This separates browser histories for the demo, but it is not account authentication. Add login and server-verified user accounts before using this design for private data across multiple users. The database connection string is not included in the repository.
+
+### Government crop guidance data
+
+The crop guidance lives in MongoDB collection `officialcropguidances`. After MongoDB is connected, run this once from `backend` to load or refresh the source records:
+
+```bash
+npm run seed:crop-guidance
+```
+
+The seeder is repeatable and only updates its own ICAR 2025 source records. The current data has 13 crop guidance entries from the Karnataka section of the ICAR Kharif Agro-Advisory. Some entries apply across the Karnataka section; onion and sugarcane are restricted to the districts named in that source. This source does not contain a complete district-by-district crop matrix.
+
+Soil pH ranges are general TNAU crop references, not Karnataka field validation. NPK soil classes are broad national categories and depend on the test methods shown on the soil report. Crop fertilizer rates are not soil NPK suitability cutoffs, so NPK values do not filter the crop list.
+
+Run the coverage checks from `backend` with:
+
+```bash
+npm run test:crop-guidance
+```
 
 ## Instructions for Teammates
 
