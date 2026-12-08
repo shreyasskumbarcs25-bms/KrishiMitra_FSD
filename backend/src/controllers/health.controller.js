@@ -1,3 +1,11 @@
+import { isDatabaseConnected } from '../config/database.js';
+
 export const healthCheck = (req, res) => {
-  res.json({ status: 'healthy', service: 'KrishiMitra AI backend', timestamp: new Date().toISOString() });
+  const database = isDatabaseConnected() ? 'connected' : 'disconnected';
+  res.status(database === 'connected' ? 200 : 503).json({
+    status: database === 'connected' ? 'healthy' : 'degraded',
+    service: 'KrishiMitra AI backend',
+    database,
+    timestamp: new Date().toISOString(),
+  });
 };
