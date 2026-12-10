@@ -11,10 +11,11 @@ export const analyzeImage = async (req, res) => {
     const base64Image = req.file.buffer.toString('base64');
 
     // 1. We ask for BOTH health and identification
-    const requestData = {
-      images: [base64Image],
-      health: 'all',
-    };
+const requestData = {
+  images: [base64Image],
+  health: 'all',
+  details: ['description', 'treatment', 'common_names']  // <-- Add this line
+};
 
     const response = await axios.post(
       'https://plant.id/api/v3/health_assessment', 
