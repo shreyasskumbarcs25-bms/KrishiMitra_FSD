@@ -21,6 +21,14 @@ build/
 
 # Temporary / generated files
 output/
+uploads/
+
+# ML Service
+ml_service/models/
+ml_service/__pycache__/
+ml_service/*.pyc
+ml_service/.venv/
+ml_service/venv/
 
 # Archives
 *.rar
@@ -31,3 +39,7 @@ output/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Test files
+*.test.py
+test_*.py

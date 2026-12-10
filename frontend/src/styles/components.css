@@ -196,6 +196,17 @@ label input:focus, label select:focus { outline: 2px solid var(--color-green); b
 .result-box p { color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 0.35rem; }
 .disclaimer { display: flex; gap: 10px; align-items: flex-start; background: var(--color-amber-soft); padding: 0.85rem; border-radius: 10px; font-size: 0.9rem; color: var(--color-amber); margin-top: 1rem; line-height: 1.45; }
 
+/* Error box */
+.error-box { display: flex; gap: 10px; align-items: flex-start; background: #fef2f2; padding: 0.85rem; border-radius: 10px; font-size: 0.9rem; color: #c0392b; margin: 1rem 0; line-height: 1.45; border: 1px solid #fecaca; }
+.error-box svg { flex-shrink: 0; margin-top: 2px; }
+
+/* Spin animation for loader */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin { animation: spin 1s linear infinite; }
+
 /* Quick actions */
 .quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
 .quick-btn { display: flex; align-items: center; gap: 16px; padding: 1.1rem; background: var(--color-white); border-radius: 16px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.04); transition: all 0.2s; font-weight: 600; color: var(--color-text); text-decoration: none; }
