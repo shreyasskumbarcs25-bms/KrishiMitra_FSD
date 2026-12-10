@@ -149,6 +149,8 @@
 .crop-body { padding: 1.25rem; }
 .crop-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
 .crop-header h4 { font-family: var(--font-heading); font-weight: 600; font-size: 1.1rem; color: var(--color-deep-green); }
+.crop-local-name { color: var(--color-deep-green); font-size: 0.95rem; margin: -0.2rem 0 0.65rem; }
+.crop-local-name strong { font-size: 1.05rem; }
 .score { background: var(--color-green-pale); color: var(--color-green); padding: 3px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; }
 .link-btn { color: var(--color-blue); font-weight: 600; font-size: 1rem; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; transition: gap 0.2s; }
 .link-btn:hover { gap: 8px; color: var(--color-deep-green); }
